@@ -19,3 +19,24 @@ fpga/soc/MPFS_DISCOVERY/
 fpga/soc/script_support/components/MSS/
 fpga/soc/fpe_job/
 fpga/soc/*.log
+
+# --- phia OS (nhanh os/amp-audio-snvm) ---
+# Build SoftConsole
+os/freertos/**/Master-Default/
+os/freertos/**/Remote-Default/
+os/freertos/.metadata/
+# Bi mat: khoa that, job co khoa, token Drive
+key_svm/
+snvm_out/
+usk.hex
+SNVM.cfg
+snvm_key_page.*
+*.job
+drive/
+# Payload / binary / du lieu ghi am
+payload*.bin
+u-boot.bin
+dht11_amp.elf*
+captures/
+*.chau
+*.wav

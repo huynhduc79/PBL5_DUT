@@ -5,3 +5,5 @@
 *.timer    text eol=lf
 *.py       text eol=lf
 *.conf.example text eol=lf
+*.conf     text eol=lf
+*.network  text eol=lf

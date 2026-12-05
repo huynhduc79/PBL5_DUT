@@ -1,0 +1,20 @@
+[Unit]
+Description=PBL5 ghi am INMP441 ma hoa (FPGA -> FreeRTOS U54_1 -> file .chau 60 s)
+After=local-fs.target time-sync.target
+Wants=time-sync.target
+
+[Service]
+Type=simple
+# Mac dinh; /etc/pbl5/pbl5.conf (neu co) ghi de PBL5_ARGS
+Environment="PBL5_ARGS=--src mic --shift 0 --seconds 60 --max-days 5 --max-spool-mb 8000"
+EnvironmentFile=-/etc/pbl5/pbl5.conf
+ExecStart=/usr/bin/python3 -u /opt/pbl5/pbl5_recorder.py $PBL5_ARGS
+# Ctrl+C / systemctl stop -> gui STOP cho FreeRTOS, dong file dang ghi
+KillSignal=SIGINT
+TimeoutStopSec=15
+# Het 5 ngay -> script thoat binh thuong (ma 0) -> khong tu chay lai
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

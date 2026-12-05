@@ -1,0 +1,19 @@
+# /etc/systemd/network/10-pbl5-end0.network - systemd-networkd tu xin IP (DHCP) cho card end0.
+# Card that ten end0 (udev doi tu eth0), anh Yocto khong co cau hinh cho ten nay -> truoc day phai go udhcpc tay.
+# networkd theo doi day: rut ra / cam lai (laptop ICS hay router) deu tu xin lai IP trong vai giay.
+[Match]
+Name=end0
+
+[Link]
+# Boot khong cam day thi khong cho mang (khong lam cham boot)
+RequiredForOnline=no
+
+[Network]
+DHCP=ipv4
+LinkLocalAddressing=no
+IPv6AcceptRA=no
+
+[DHCPv4]
+UseDNS=yes
+UseNTP=yes
+RouteMetric=10
